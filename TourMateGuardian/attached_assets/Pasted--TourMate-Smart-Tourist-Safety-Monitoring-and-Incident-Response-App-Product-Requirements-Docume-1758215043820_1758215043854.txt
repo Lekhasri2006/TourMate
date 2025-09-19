@@ -1,0 +1,394 @@
+# TourMate - Smart Tourist Safety Monitoring and Incident Response App - Product Requirements Document
+
+## 1\. Overview
+
+**App Name:** TourMate
+
+TourMate is a comprehensive Progressive Web Application (PWA) designed to enhance tourist safety while providing seamless travel assistance across India. The app combines real-time safety monitoring, incident response capabilities, and tourism features to create a secure and enjoyable travel experience. It addresses the critical need for tourist safety through GPS tracking, geo-fencing, emergency response systems, and family notifications, while simultaneously offering practical tourism services like destination discovery and vehicle booking.
+
+The primary target audience includes domestic and international tourists visiting India, their family members who want to monitor their safety, and travelers seeking reliable local transportation and destination information. The app solves key problems of tourist safety concerns, lack of local area knowledge, communication barriers through multilingual support, and the need for quick emergency response in unfamiliar locations.
+
+## 2\. Essential Core Features
+
+### Authentication & User Management
+
+* Email and mobile number registration with OTP verification
+* Secure login system with blockchain-based digital ID placeholder
+* Multi-language support (English, Hindi, Bengali, Tamil, Marathi)
+* User profile management and preferences
+
+### Safety & Security Features
+
+* Real-time GPS location tracking and sharing
+* Geo-fencing with customizable safe zones and alerts
+* Interactive map displaying danger-prone areas with warnings
+* One-touch emergency incident reporting
+* Family member alert system with shareable tracking codes
+* Push notifications for safety alerts and zone violations
+
+### Tourism & Discovery Features
+
+* City and state-wise tourist destination listings
+* Interactive map with place markers and details
+* Point of interest information including timings, crowd levels, and best visiting hours
+* Vehicle booking system for bikes, cars, and auto-rickshaws
+* Booking history and management
+
+### Data & Export Features
+
+* Local data storage and cloud synchronization
+* Incident history tracking and management
+* Export functionality for incident reports (CSV/JSON formats)
+* Booking history and receipts
+
+### PWA Capabilities
+
+* Offline functionality with service workers
+* Installable app experience with web app manifest
+* Push notification support
+* Responsive design optimized for mobile devices
+
+## 3\. Tech Stack
+
+### Front-End
+
+* React 18+ with hooks and context API
+* Tailwind CSS for styling and responsive design
+* Vite for build tooling and development server
+* PWA configuration with service workers and manifest
+
+### Back-End
+
+* Supabase for authentication and user management
+* Supabase Database (PostgreSQL) for data storage
+* Supabase Storage for file and image management
+* Supabase Real-time for live location tracking and notifications
+
+### APIs & Integrations
+
+* Google Maps API for mapping and location services
+* Geolocation API for GPS tracking
+* Web Push API for notifications
+* Browser Storage APIs for offline functionality
+* OTP service integration for verification
+
+### Additional Technologies
+
+* Chart.js for data visualization
+* React Router for navigation
+* React Hook Form for form management
+* Date-fns for date/time handling
+
+## 4\. Design Preferences
+
+### Interface
+
+The app features a modern, clean interface with vibrant gradients and smooth animations optimized for mobile-first experience. The design emphasizes safety through clear visual hierarchies and prominent emergency features while maintaining an approachable tourism-focused aesthetic.
+
+### Color Palette
+
+* Primary: #3B82F6 (Blue) - Trust and safety
+* Secondary: #10B981 (Green) - Success and go-ahead actions
+* Accent: #F59E0B (Orange) - Warnings and attention
+* Error: #EF4444 (Red) - Emergency and danger
+* Background: #F8FAFC (Light Gray)
+
+### Typography
+
+* Headings: Inter (bold weights for prominence)
+* Body Text: Inter (regular and medium weights for readability)
+* UI Elements: System fonts for optimal performance
+
+### Design Considerations
+
+* High contrast ratios for accessibility
+* Touch-friendly button sizes (minimum 44px)
+* Swipe gestures for mobile navigation
+* Loading states and micro-interactions
+* Cultural sensitivity in iconography and colors
+
+## 5\. All Screens/Pages
+
+### `/login` \- Authentication Screen
+
+**UI Elements:**
+
+* App logo and branding
+* Language selection dropdown
+* Email/phone input field with validation
+* OTP input field (conditional)
+* Login/Verify buttons with loading states
+* Sign up link
+* Blockchain ID placeholder section
+
+**Navigation:** Entry point → Dashboard after successful authentication
+
+### `/dashboard` \- Main Dashboard
+
+**UI Elements:**
+
+* Welcome message with user name
+* Current location display
+* Quick action buttons (Emergency, Set Safe Zone, Explore)
+* Safety status indicator
+* Recent bookings card
+* Navigation menu access
+* Real-time notifications panel
+
+**Navigation:** From login, accessible from all other screens via bottom nav
+
+### `/safety` \- Safety Center
+
+**UI Elements:**
+
+* Live location map with current position
+* Safe zone management (create/edit/delete)
+* Emergency button (prominent red)
+* Family contacts list and sharing options
+* Danger area overlay on map
+* Location sharing toggle
+* Incident history list
+
+**Navigation:** From dashboard, bottom navigation, accessible during emergencies
+
+### `/explore` \- Tourism Discovery
+
+**UI Elements:**
+
+* City/state selection dropdown
+* Search bar for destinations
+* Category filters (temples, monuments, nature, etc.)
+* List and map view toggle
+* Place cards with images, ratings, and details
+* Crowd level indicators
+* Timing information
+* Direction and booking buttons
+
+**Navigation:** From dashboard, bottom navigation
+
+### `/place-details/:id` \- Destination Details
+
+**UI Elements:**
+
+* Hero image gallery
+* Place name and category
+* Rating and reviews summary
+* Opening hours and best visiting times
+* Crowd level chart
+* Description and highlights
+* Photo gallery
+* Get directions button
+* Book transport button
+* Save to favorites option
+
+**Navigation:** From explore screen, back navigation to explore
+
+### `/booking` \- Vehicle Booking
+
+**UI Elements:**
+
+* Pickup and drop location inputs with map
+* Date and time selectors
+* Vehicle type cards (bike, car, auto)
+* Price comparison
+* Duration estimate
+* Driver details (if available)
+* Booking confirmation
+* Payment options
+* Special instructions field
+
+**Navigation:** From explore, place details, dashboard
+
+### `/booking-history` \- Booking Management
+
+**UI Elements:**
+
+* Filter options (date, vehicle type, status)
+* Booking cards with details
+* Status indicators (confirmed, completed, cancelled)
+* Receipt download options
+* Rebooking options
+* Rating and review system
+* Support contact
+
+**Navigation:** From dashboard, profile menu
+
+### `/incidents` \- Incident Management
+
+**UI Elements:**
+
+* Incident reporting form
+* Severity level selection
+* Photo/video upload
+* Location confirmation
+* Description text area
+* Submit incident button
+* Incident history list
+* Export data options
+* Status tracking
+
+**Navigation:** From safety center, emergency situations
+
+### `/profile` \- User Profile
+
+**UI Elements:**
+
+* Profile picture upload
+* Personal information form
+* Emergency contacts management
+* Language preferences
+* Notification settings
+* Privacy controls
+* Family sharing settings
+* Account security options
+* Logout button
+
+**Navigation:** From dashboard menu, settings
+
+### `/settings` \- App Settings
+
+**UI Elements:**
+
+* Notification preferences toggles
+* Location sharing settings
+* Language selection
+* Theme preferences
+* Data export options
+* Privacy settings
+* Help and support links
+* About and version information
+* Cache management
+
+**Navigation:** From profile, dashboard menu
+
+### `/map` \- Full Screen Map
+
+**UI Elements:**
+
+* Interactive map with zoom controls
+* Layer toggles (traffic, satellite, terrain)
+* Current location marker
+* Safe zones overlay
+* Danger areas highlighting
+* Place markers with info windows
+* Search functionality
+* Filter options
+* Navigation controls
+
+**Navigation:** From dashboard, safety, explore screens
+
+## 6\. App Menu and Navigation Structure
+
+### Primary Navigation (Bottom Tab Bar)
+
+* **Home** (Dashboard) - House icon
+* **Safety** (Safety Center) - Shield icon with emergency indicator
+* **Explore** (Tourism) - Compass icon
+* **Bookings** (History) - Calendar icon with booking count
+* **Profile** (Settings) - User icon
+
+### Secondary Navigation (Dashboard Menu)
+
+* Map View
+* Incident History
+* Family Contacts
+* Settings
+* Help & Support
+* Language Settings
+
+### Navigation Hierarchy
+
+```
+TourMate App
+├── Authentication Flow
+│   └── Login/OTP Verification
+├── Main Application
+│   ├── Dashboard (Home Hub)
+│   ├── Safety Center
+│   │   ├── Live Tracking
+│   │   ├── Safe Zones
+│   │   ├── Emergency Reporting
+│   │   └── Incident History
+│   ├── Tourism Features
+│   │   ├── Destination Explorer
+│   │   ├── Place Details
+│   │   └── Reviews & Ratings
+│   ├── Booking System
+│   │   ├── Vehicle Selection
+│   │   ├── Booking Form
+│   │   └── Booking History
+│   └── User Management
+│       ├── Profile Settings
+│       ├── Privacy Controls
+│       └── App Preferences
+└── Global Features
+    ├── Full-Screen Map
+    ├── Notifications Center
+    └── Emergency Quick Access
+```
+
+## 7\. User Flow
+
+### Initial Setup Flow
+
+1. User opens TourMate PWA
+2. Language selection screen appears
+3. User selects preferred language (English/Hindi/Bengali/Tamil/Marathi)
+4. Login screen displays with email/mobile input
+5. User enters email or phone number
+6. OTP verification screen appears
+7. User enters OTP received via SMS/email
+8. Profile setup screen for basic information
+9. Permission requests for location and notifications
+10. Dashboard loads with welcome tour
+
+### Daily Usage Flow
+
+1. User opens app from home screen or browser
+2. Dashboard displays current location and safety status
+3. User can choose from main actions:
+    * **Safety Actions**: Set safe zone, view live tracking, emergency button
+    * **Exploration**: Browse destinations, search places, view on map
+    * **Booking**: Reserve vehicle, check booking history
+    * **Profile**: Manage settings, view incidents
+
+### Emergency Response Flow
+
+1. User presses emergency button (accessible from any screen)
+2. Incident reporting form appears with pre-filled location
+3. User selects incident type and adds description
+4. Photo/video evidence can be attached
+5. Incident submitted with automatic location sharing
+6. Family contacts receive immediate notification
+7. Emergency services contact information displayed
+8. Incident tracked in history for follow-up
+
+### Tourism Discovery Flow
+
+1. User navigates to Explore section
+2. City/state selection if not auto-detected
+3. Browse featured destinations or use search
+4. Filter by categories (religious, historical, nature)
+5. View places in list or map mode
+6. Select place for detailed information
+7. Check crowd levels, timings, and reviews
+8. Option to get directions or book transportation
+9. Save favorite places for future reference
+
+### Booking and Transportation Flow
+
+1. User initiates booking from place details or booking section
+2. Pickup and destination automatically filled or manually entered
+3. Select date and time for journey
+4. Choose vehicle type (bike/car/auto) with price comparison
+5. Review booking details and duration estimate
+6. Confirm booking with payment selection
+7. Receive booking confirmation with driver details
+8. Track booking status and receive updates
+9. Complete journey and provide rating/review
+
+### Family Safety Monitoring Flow
+
+1. Tourist enables location sharing in safety settings
+2. Generates shareable tracking code for family
+3. Family members access tracking via web link or code
